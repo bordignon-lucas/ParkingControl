@@ -1,0 +1,21 @@
+PARKINGCONTROL - PACOTE UNIFICADO
+
+Este pacote inclui o projeto Flask completo, testes, documentação Word/PDF sem diagramas embutidos e nove diagramas PDF individuais na pasta docs/diagramas_pdf.
+
+PARA EXECUTAR NO WINDOWS (PowerShell, dentro da pasta ParkingControl):
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m flask --app app init-db
+.\.venv\Scripts\python.exe -m flask --app app run --debug
+
+PARA TESTAR:
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+
+SE VOCE JA TEM UM BANCO COM DADOS:
+Faça backup de seu instance/parking.db e copie-o para a pasta instance do projeto extraido, antes de executar. Nao substitua seu banco existente por um vazio.
+
+DOCUMENTACAO:
+docs/ParkingControl_Documentacao_Sem_Diagramas.docx
+docs/ParkingControl_Documentacao_Sem_Diagramas.pdf
+docs/diagramas_pdf/ (nove diagramas separados, em PDF e SVG)
+
