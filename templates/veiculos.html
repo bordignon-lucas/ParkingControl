@@ -1,1 +1,32 @@
-{%extends 'base.html'%}{%block content%}<div class="d-flex justify-content-between align-items-center mb-4"><h1>Veículos</h1><a class="btn btn-primary" href="{{url_for('vehicle_form')}}">+ Novo veículo</a></div><div class="card p-4 table-responsive"><table class="table table-hover"><thead><tr><th>Placa</th><th>Modelo</th><th>Cor</th><th>Proprietário</th><th>Ações</th></tr></thead><tbody>{%for v in items%}<tr><td class="fw-bold">{{v.placa}}</td><td>{{v.modelo}}</td><td>{{v.cor}}</td><td>{{v.proprietario}}</td><td><div class="d-flex gap-2"><a class="btn btn-sm btn-outline-primary" href="{{url_for('vehicle_form',vid=v.id)}}">Editar</a><form method="post" action="{{url_for('delete_vehicle',vid=v.id)}}" onsubmit="return confirm('Excluir cadastro?')"><button class="btn btn-sm btn-outline-danger">Excluir</button></form></div></td></tr>{%else%}<tr><td colspan="5">Nenhum veículo cadastrado.</td></tr>{%endfor%}</tbody></table></div>{%endblock%}
+{%extends 'base.html'%}{%block content%}<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Veículos</h1><a class="btn btn-primary" href="{{url_for('vehicle_form')}}">+ Novo veículo</a>
+</div>
+<div class="card p-4 table-responsive">
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>Placa</th>
+                <th>Modelo</th>
+                <th>Cor</th>
+                <th>Proprietário</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>{%for v in items%}<tr>
+                <td class="fw-bold">{{v.placa}}</td>
+                <td>{{v.modelo}}</td>
+                <td>{{v.cor}}</td>
+                <td>{{v.proprietario}}</td>
+                <td>
+                    <div class="d-flex gap-2"><a class="btn btn-sm btn-outline-primary"
+                            href="{{url_for('vehicle_form',vid=v.id)}}">Editar</a>
+                        <form method="post" action="{{url_for('delete_vehicle',vid=v.id)}}"
+                            onsubmit="return confirm('Excluir cadastro?')"><button
+                                class="btn btn-sm btn-outline-danger">Excluir</button></form>
+                    </div>
+                </td>
+            </tr>{%else%}<tr>
+                <td colspan="5">Nenhum veículo cadastrado.</td>
+            </tr>{%endfor%}</tbody>
+    </table>
+</div>{%endblock%}

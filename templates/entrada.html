@@ -1,1 +1,19 @@
-{%extends 'base.html'%}{%block content%}<h1 class="mb-2">Registrar entrada</h1><p class="text-secondary mb-4">Escolha um veículo e uma vaga disponível.</p><div class="card p-4" style="max-width:650px"><form method="post"><div class="mb-3"><label class="form-label">Veículo</label><select class="form-select" name="veiculo_id" required><option value="">Selecione</option>{%for v in veiculos%}<option value="{{v.id}}">{{v.placa}} — {{v.modelo}}</option>{%endfor%}</select></div><div class="mb-3"><label class="form-label">Vaga livre</label><select class="form-select" name="vaga_id" required><option value="">Selecione</option>{%for s in vagas%}<option value="{{s.id}}">{{s.numero}}</option>{%endfor%}</select></div><button class="btn btn-primary" {{'disabled' if not (veiculos and vagas) else ''}}>Confirmar entrada</button></form>{%if not veiculos%}<p class="text-secondary mt-3 mb-0">Cadastre um veículo ou finalize uma permanência ativa.</p>{%endif%}{%if not vagas%}<p class="text-danger mt-3 mb-0">Não há vagas disponíveis. Cadastre uma vaga.</p>{%endif%}</div>{%endblock%}
+{%extends 'base.html'%}{%block content%}<h1 class="mb-2">Registrar entrada</h1>
+<p class="text-secondary mb-4">Escolha um veículo e uma vaga disponível.</p>
+<div class="card p-4" style="max-width:650px">
+    <form method="post">
+        <div class="mb-3"><label class="form-label">Veículo</label><select class="form-select" name="veiculo_id"
+                required>
+                <option value="">Selecione</option>{%for v in veiculos%}<option value="{{v.id}}">{{v.placa}} —
+                    {{v.modelo}}</option>{%endfor%}
+            </select></div>
+        <div class="mb-3"><label class="form-label">Vaga livre</label><select class="form-select" name="vaga_id"
+                required>
+                <option value="">Selecione</option>{%for s in vagas%}<option value="{{s.id}}">{{s.numero}}</option>
+                {%endfor%}
+            </select></div><button class="btn btn-primary" {{'disabled' if not (veiculos and vagas) else '' }}>Confirmar
+            entrada</button>
+    </form>{%if not veiculos%}<p class="text-secondary mt-3 mb-0">Cadastre um veículo ou finalize uma permanência ativa.
+    </p>{%endif%}{%if not vagas%}<p class="text-danger mt-3 mb-0">Não há vagas disponíveis. Cadastre uma vaga.</p>
+    {%endif%}
+</div>{%endblock%}

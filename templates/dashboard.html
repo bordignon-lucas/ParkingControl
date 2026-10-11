@@ -1,1 +1,57 @@
-{%extends 'base.html'%}{%block content%}<div class="d-flex justify-content-between align-items-center mb-4"><div><h1>Painel do estacionamento</h1><p class="text-secondary">Acompanhe a movimentação e a disponibilidade de vagas.</p></div><a href="{{url_for('entry')}}" class="btn btn-primary">+ Nova entrada</a></div><div class="row g-3 mb-4"><div class="col-md-3"><div class="card p-4"><span class="text-secondary">Total de vagas</span><div class="metric">{{total}}</div></div></div><div class="col-md-3"><div class="card p-4"><span class="text-secondary">Ocupadas</span><div class="metric">{{ativos|length}}</div></div></div><div class="col-md-3"><div class="card p-4"><span class="text-secondary">Disponíveis</span><div class="metric text-success">{{livres}}</div></div></div><div class="col-md-3"><div class="card p-4"><span class="text-secondary">Receita hoje</span><div class="metric">{{receita|brl}}</div></div></div></div><div class="card p-4"><h5 class="mb-3">Veículos estacionados</h5><div class="table-responsive"><table class="table table-hover"><thead><tr><th>Placa</th><th>Modelo</th><th>Vaga</th><th>Entrada</th><th>Ação</th></tr></thead><tbody>{%for a in ativos%}<tr><td class="fw-bold">{{a.placa}}</td><td>{{a.modelo}}</td><td>{{a.vaga}}</td><td>{{a.entrada.replace('T',' ')}}</td><td><form method="post" action="{{url_for('exit_vehicle',pid=a.id)}}" onsubmit="return confirm('Registrar saída e calcular cobrança?')"><button class="btn btn-outline-primary btn-sm">Registrar saída</button></form></td></tr>{%else%}<tr><td colspan="5" class="text-secondary">Nenhum veículo no estacionamento.</td></tr>{%endfor%}</tbody></table></div></div>{%endblock%}
+{%extends 'base.html'%}{%block content%}<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1>Painel do estacionamento</h1>
+        <p class="text-secondary">Acompanhe a movimentação e a disponibilidade de vagas.</p>
+    </div><a href="{{url_for('entry')}}" class="btn btn-primary">+ Nova entrada</a>
+</div>
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card p-4"><span class="text-secondary">Total de vagas</span>
+            <div class="metric">{{total}}</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card p-4"><span class="text-secondary">Ocupadas</span>
+            <div class="metric">{{ativos|length}}</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card p-4"><span class="text-secondary">Disponíveis</span>
+            <div class="metric text-success">{{livres}}</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card p-4"><span class="text-secondary">Receita hoje</span>
+            <div class="metric">{{receita|brl}}</div>
+        </div>
+    </div>
+</div>
+<div class="card p-4">
+    <h5 class="mb-3">Veículos estacionados</h5>
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>Placa</th>
+                    <th>Modelo</th>
+                    <th>Vaga</th>
+                    <th>Entrada</th>
+                    <th>Ação</th>
+                </tr>
+            </thead>
+            <tbody>{%for a in ativos%}<tr>
+                    <td class="fw-bold">{{a.placa}}</td>
+                    <td>{{a.modelo}}</td>
+                    <td>{{a.vaga}}</td>
+                    <td>{{a.entrada.replace('T',' ')}}</td>
+                    <td>
+                        <form method="post" action="{{url_for('exit_vehicle',pid=a.id)}}"
+                            onsubmit="return confirm('Registrar saída e calcular cobrança?')"><button
+                                class="btn btn-outline-primary btn-sm">Registrar saída</button></form>
+                    </td>
+                </tr>{%else%}<tr>
+                    <td colspan="5" class="text-secondary">Nenhum veículo no estacionamento.</td>
+                </tr>{%endfor%}</tbody>
+        </table>
+    </div>
+</div>{%endblock%}
