@@ -1,62 +1,62 @@
 # ParkingControl — Controle de Estacionamento
 
-Sistema web acadêmico em **Python + Flask + SQLite**, com cadastro de veículos e vagas, entrada e saída de veículos, cálculo de cobrança e histórico.
+O **ParkingControl** é um sistema web desenvolvido com **Python, Flask e SQLite** para controlar veículos, vagas e permanências em um estacionamento.
+
+## Tecnologias utilizadas
+
+- **Python e Flask:** lógica do sistema e páginas web.
+- **SQLite:** armazenamento dos dados.
+- **HTML, CSS e JavaScript:** interface e validação dos formulários.
+- **Bootstrap:** componentes visuais carregados por CDN.
+
+## Funcionalidades
+
+- Cadastrar, consultar, editar e excluir veículos e vagas quando não possuem histórico.
+- Registrar a entrada de veículos em vagas disponíveis.
+- Registrar a saída e calcular automaticamente a cobrança.
+- Consultar vagas livres e ocupadas, veículos estacionados e histórico de permanências.
+- Impedir entradas duplicadas e preservar o histórico de veículos e vagas.
+
+A cobrança é de **R$ 5,00 por hora iniciada**, com valor mínimo de R$ 5,00.
 
 ## Requisitos
-- Python 3.10 ou superior
-- Internet apenas para carregar o CSS/JS do Bootstrap via CDN (a lógica funciona sem CDN)
 
-## Instalação no Windows (PowerShell)
+- Python 3.10 ou superior.
+- Conexão com a internet para carregar o Bootstrap via CDN. A lógica do sistema funciona sem ele, mas a aparência pode mudar.
+
+## Como instalar e executar no Windows
+
+Abra o terminal PowerShell na pasta do projeto e execute os comandos abaixo, um por vez:
+
 ```powershell
 py -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-python -m flask --app app init-db
-python -m flask --app app run --debug
-```
-Acesse **http://127.0.0.1:5000**.
-
-Se o PowerShell bloquear a ativação, utilize os executáveis diretamente:
-```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m flask --app app init-db
 .\.venv\Scripts\python.exe -m flask --app app run --debug
 ```
 
-## Primeiro uso
-1. Cadastre uma ou mais vagas.
+Depois, abra **http://127.0.0.1:5000** ou **http://localhost:5000** no navegador.
+
+O comando `init-db` cria as tabelas do SQLite. Para iniciar o sistema novamente, basta executar o último comando; não é necessário inicializar o banco todas as vezes.
+
+## Como utilizar
+
+1. Cadastre as vagas do estacionamento.
 2. Cadastre um veículo.
-3. Registre a entrada selecionando veículo e vaga.
-4. No painel, registre a saída e verifique o valor cobrado.
-5. Consulte o histórico.
+3. Registre a entrada, selecionando o veículo e uma vaga livre.
+4. Registre a saída no painel para calcular a cobrança e liberar a vaga.
+5. Consulte os registros na página de histórico.
 
-## Cobrança
-R$ 5,00 por **hora iniciada**, mínimo de uma hora. Valor armazenado em centavos para evitar erros de ponto flutuante.
+## Testes automatizados
 
-## Testes
+Em outro terminal, na pasta do projeto, execute:
+
 ```powershell
-python -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-## Regras e limitações
-- Uma placa por veículo; uma entrada ativa por veículo e por vaga, garantidas também por índices únicos no SQLite.
-- Cadastros com histórico não são apagados, preservando a integridade das permanências.
-- Sistema demonstrativo **sem login, pagamentos reais ou emissão fiscal**. Não hospede publicamente sem implementar autenticação, CSRF e outras medidas de segurança.
-- Interface usa Bootstrap via CDN.
+Os testes usam bancos de dados temporários, sem alterar os cadastros do banco local.
 
-## Publicação no GitHub
-```bash
-git init
-git add .
-git commit -m "feat: primeira versao do ParkingControl"
-git branch -M main
-git remote add origin https://github.com/SEU-USUARIO/parking-control.git
-git push -u origin main
-git tag v1.0.0
-git push origin v1.0.0
-```
+## Observações
 
-## Documentação
-- `docs/DOCUMENTACAO.md`: relatório acadêmico com requisitos, descrição e referências.
-- `docs/diagramas/`: diagramas Mermaid, que podem ser visualizados no GitHub ou https://mermaid.live.
-- `docs/ROTEIROS_DEFESA.md`: dois roteiros de até 10 minutos.
+O projeto é acadêmico e foi desenvolvido para **execução local**. Não possui login, processamento de pagamentos ou emissão fiscal. Para disponibilizá-lo na internet, seriam necessárias medidas adicionais de segurança, incluindo autenticação e proteção CSRF.
